@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b0a">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon.svg">
+<title>My Glow Up Planner</title>
+<style>
+:root{color-scheme:dark;--bg:#090b0a;--panel:#141816;--panel2:#1b211e;--line:#29312c;--text:#f2f5f2;--muted:#a2ada5;--green:#8bea62;--green2:#b5ff8b;--red:#ff8c82}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#263329 0%,#090b0a 55%);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;color:inherit}
+.app{max-width:760px;margin:auto;padding:calc(18px + env(safe-area-inset-top)) 16px calc(88px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;margin:5px 2px 22px}.brand{display:flex;gap:12px;align-items:center}.crown{font-size:28px;color:var(--green)}h1{font-size:20px;margin:0;font-weight:800;letter-spacing:.2px}.sub{color:var(--muted);font-size:12px;margin-top:3px}.date{color:var(--muted);font-size:13px;margin:0 0 7px}.headline{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}h2{font-size:27px;margin:0}.daypill{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:var(--green);font-size:12px;background:#121713}
+.card{background:linear-gradient(145deg,#171d19,#101411);border:1px solid var(--line);border-radius:19px;padding:16px;margin:12px 0;box-shadow:0 10px 30px #0003}.progressrow{display:flex;gap:15px;align-items:center}.ring{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--p,0%),#303a33 0);position:relative;flex:none}.ring:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#151b17}.ring b{position:relative;font-size:17px}.progresscopy b{font-size:16px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--muted);line-height:1.45}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 9px}.sectionhead h3{margin:0;font-size:16px}.ghost,.primary,.danger{border:1px solid var(--line);background:#1b221d;border-radius:12px;padding:9px 12px;font-size:13px}.primary{background:var(--green);color:#10170d;border:0;font-weight:800}.danger{color:var(--red)}
+.task{display:grid;grid-template-columns:28px 54px 32px 1fr 28px;gap:8px;align-items:center;padding:12px 3px;border-bottom:1px solid #252d28}.task:last-child{border:0}.check{width:23px;height:23px;border:1.5px solid #77847a;border-radius:50%;display:grid;place-items:center;background:transparent;color:#0c130b;font-weight:900}.check.done{background:var(--green);border-color:var(--green)}.time{font-variant-numeric:tabular-nums;color:#c5cec7;font-size:12px}.emoji{font-size:21px;text-align:center}.taskname{font-weight:650;font-size:14px}.taskdesc{font-size:11px;color:var(--muted);margin-top:3px}.task.completed .taskname{text-decoration:line-through;color:#89948c}.more{border:0;background:none;color:var(--muted);font-size:20px;padding:3px}
+nav{position:fixed;bottom:0;left:0;right:0;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:#0d110fee;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;z-index:5}nav button{flex:1;max-width:180px;background:none;border:0;color:var(--muted);padding:7px 3px;border-radius:12px;font-size:11px}nav button span{display:block;font-size:20px;margin-bottom:3px}nav button.active{color:var(--green);background:#1a241b}
+.view{display:none}.view.active{display:block}.weekdays{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:15px 0}.weekday{border:1px solid var(--line);border-radius:12px;background:#141a16;padding:10px 0;font-weight:700;font-size:12px}.weekday.active{background:var(--green);color:#10170d;border-color:var(--green)}
+.editorow{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.editorow .grow{flex:1;min-width:0}.editorow strong{font-size:14px}.editorow .small{margin-top:3px}.actions{display:flex;gap:6px}.iconbtn{border:1px solid var(--line);background:#1c241e;border-radius:9px;padding:7px 9px}
+.field{display:grid;gap:6px;margin:10px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;background:#0d120f;border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--text);outline:none}input:focus,select:focus{border-color:var(--green)}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.formgrid .wide{grid-column:1/-1}.empty{text-align:center;padding:28px 10px;color:var(--muted)}
+.habit{display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:1px solid var(--line)}.habit input{width:22px;height:22px;accent-color:var(--green)}.habit label{flex:1}
+.tip{border:1px solid #3b503b;background:#172318;border-radius:15px;padding:13px;margin-top:14px;color:#d9ebd3;font-size:13px}
+footer{text-align:center;color:#718076;font-size:11px;padding:18px 0 4px}
+.modal{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:12px}.modal.show{display:flex}.sheet{width:min(100%,560px);background:#141a16;border:1px solid var(--line);border-radius:22px;padding:18px;margin-bottom:env(safe-area-inset-bottom);max-height:90vh;overflow:auto}.sheethead{display:flex;justify-content:space-between;align-items:center}.sheet h3{margin:0 0 12px}.close{background:none;border:0;color:var(--muted);font-size:24px}.sheetbuttons{display:flex;gap:8px;margin-top:14px}.sheetbuttons button{flex:1}
+@media(min-width:650px){.app{padding-top:30px}.task{grid-template-columns:32px 70px 38px 1fr 30px}.taskname{font-size:15px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="crown">♛</div><div><h1>My Glow Up Planner</h1><div class="sub">Лучше версия себя. Каждый день.</div></div></div><button class="ghost" id="settingsBtn" aria-label="Настройки">⚙</button></header>
+
+<section id="todayView" class="view active">
+  <div class="date" id="dateText"></div>
+  <div class="headline"><h2>Сегодня</h2><span class="daypill" id="dayPill">Твой день ✨</span></div>
+  <div class="card" id="liveCard">
+    <div class="small">ТЕКУЩЕЕ ВРЕМЯ</div>
+    <div class="progressrow" style="justify-content:space-between;align-items:center;margin-top:5px">
+      <div><div id="liveClock" style="font-size:34px;font-weight:850;font-variant-numeric:tabular-nums">--:--</div><div id="nowTask" style="font-weight:700;margin-top:4px">Загружаю твой план…</div><div id="nextTask" class="small" style="margin-top:4px"></div></div>
+      <div style="font-size:34px">⏱️</div>
+    </div>
+    <div class="small" style="margin-top:10px">Планы изменились? Нажми кнопку — оставшиеся дела сдвинутся автоматически.</div>
+    <div class="formgrid" style="margin-top:10px">
+      <button class="ghost" data-quick="Репетитор">📚 Репетитор</button>
+      <button class="ghost" data-quick="Дополнительный урок">🏫 Ещё урок</button>
+      <button class="ghost" data-quick="Прогулка">🚶 Иду гулять</button>
+      <button class="ghost" data-quick="Задерживаюсь">⏸️ Задерживаюсь</button>
+    </div>
+    <button class="ghost" id="notifyBtn" style="width:100%;margin-top:9px">🔔 Включить напоминания, пока приложение открыто</button>
+    <div class="small" id="notifyStatus" style="margin-top:6px">Напоминания внутри приложения работают автоматически.</div>
+  </div>
+
+  <div class="card"><div class="progressrow"><div class="ring" id="ring"><b id="percent">0%</b></div><div class="progresscopy"><b>Прогресс дня</b><div class="small" id="progressText">0 из 0 задач</div><div class="small" style="margin-top:5px">Маленькие шаги тоже считаются 💚</div></div></div></div>
+  <div class="sectionhead"><h3>Твой план на сегодня</h3><button class="ghost" id="editToday">✎ Изменить</button></div>
+  <div class="card" id="todayTasks"></div>
+  <div class="tip">💡 Совет дня: не забывай про воду, перерывы от экрана и хорошую осанку. Не нужно делать всё идеально — важна регулярность.</div>
+</section>
+
+<section id="weekView" class="view">
+  <div class="headline"><div><div class="date">Планируй без перегруза</div><h2>Неделя</h2></div><span class="daypill">7 дней</span></div>
+  <div class="weekdays" id="weekdayTabs"></div>
+  <div class="card"><div class="sectionhead" style="margin-top:0"><h3 id="selectedDayTitle">Понедельник</h3><button class="ghost" id="addTaskBtn">＋ Добавить</button></div><div id="weekTasks"></div></div>
+  <div class="small">Нажми на ✎, чтобы изменить задачу, или на ×, чтобы удалить. Изменения сохраняются на этом устройстве.</div>
+</section>
+
+<section id="habitsView" class="view">
+  <div class="date">Небольшие привычки на каждый день</div><h2>Привычки</h2>
+  <div class="card"><div class="sectionhead" style="margin-top:0"><h3>Сегодняшний чек-лист</h3><span class="daypill" id="habitCount">0/6</span></div><div id="habitList"></div></div>
+  <div class="tip">🌙 Для подростков важно спать 8–10 часов. Если сейчас спишь меньше, попробуй постепенно сдвигать отход ко сну раньше.</div>
+</section>
+
+<section id="profileView" class="view">
+  <div class="date">Твой личный планировщик</div><h2>Профиль</h2>
+  <div class="card">
+    <div class="sectionhead" style="margin-top:0"><h3>Твои настройки</h3></div>
+    <div class="field"><label>Во сколько обычно начинается школа / дела?</label><input id="schoolStart" type="time" value="08:00"></div>
+    <div class="field"><label>Во сколько обычно заканчивается школа / дела?</label><input id="schoolEnd" type="time" value="14:25"></div>
+    <div class="field"><label>Желаемое время сна</label><input id="sleepTime" type="time" value="22:00"></div>
+    <button class="primary" id="saveSettings" style="width:100%">Сохранить настройки</button>
+  </div>
+  <div class="card">
+    <div class="sectionhead" style="margin-top:0"><h3>Установка на экран iPhone</h3><span>📲</span></div>
+    <p class="small">Чтобы приложение открывалось отдельным значком, сначала опубликуй его по HTTPS. Обычный HTML-файл из предпросмотра нельзя превратить в установленное приложение прямо из ChatGPT.</p>
+    <button class="primary" id="installBtn" style="width:100%">Установить приложение</button>
+    <p class="small" id="installHelp" style="margin-bottom:0">На iPhone: открой HTTPS-ссылку в Safari → «Поделиться» → «На экран Домой» → «Добавить».</p>
+  </div>
+  <div class="card"><h3 style="margin-top:0">О приложении</h3><p class="small">Расписание можно менять под реальные уроки, кружки и семейные планы. Данные хранятся локально в браузере на этом устройстве.</p><button class="danger" id="resetBtn">Сбросить все изменения</button></div>
+</section>
+<footer>MY GLOW UP PLANNER · ТВОЙ ТЕМП, ТВОИ ПРАВИЛА</footer>
+</div>
+
+<nav>
+<button class="active" data-view="todayView"><span>⌂</span>Сегодня</button>
+<button data-view="weekView"><span>▦</span>Неделя</button>
+<button data-view="habitsView"><span>☑</span>Привычки</button>
+<button data-view="profileView"><span>♙</span>Профиль</button>
+</nav>
+
+<div class="modal" id="quickModal"><div class="sheet">
+<div class="sheethead"><h3 id="quickTitle">Изменить планы</h3><button class="close" id="quickClose">×</button></div>
+<p class="small">Добавлю это занятие прямо сейчас и перенесу все следующие задачи, сохранив их порядок.</p>
+<div class="field"><label>Сколько это займёт?</label><select id="quickDuration"><option value="30">30 минут</option><option value="45">45 минут</option><option value="60" selected>1 час</option><option value="90">1 час 30 минут</option><option value="120">2 часа</option><option value="150">2 часа 30 минут</option><option value="180">3 часа</option></select></div>
+<div class="field"><label>Примечание (необязательно)</label><input id="quickNote" maxlength="70" placeholder="Например, математика"></div>
+<div class="sheetbuttons"><button class="ghost" id="quickCancel">Отмена</button><button class="primary" id="quickSave">Перенести планы</button></div>
+</div></div>
+<div class="modal" id="taskModal"><div class="sheet">
+<div class="sheethead"><h3 id="modalTitle">Новая задача</h3><button class="close" id="closeModal">×</button></div>
+<div class="formgrid">
+<div class="field"><label>Время</label><input id="taskTime" type="time" value="16:30"></div>
+<div class="field"><label>Эмодзи</label><input id="taskEmoji" maxlength="4" value="✨"></div>
+<div class="field wide"><label>Название</label><input id="taskName" maxlength="60" placeholder="Например, тренировка"></div>
+<div class="field wide"><label>Описание</label><input id="taskDesc" maxlength="100" placeholder="Например, 25 минут"></div>
+</div>
+<div class="sheetbuttons"><button class="ghost" id="cancelModal">Отмена</button><button class="primary" id="saveTask">Сохранить</button></div>
+</div></div>
+
+<script>
+const days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const dayNames=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+const base=[
+[{time:'07:00',emoji:'🥣',name:'Завтрак',desc:'Каша, яйца или йогурт, фрукт'},{time:'08:00',emoji:'📚',name:'Школа',desc:'Занятия до 14:25'},{time:'14:30',emoji:'🍎',name:'Перекус и обед',desc:'Поешь после школы'},{time:'15:00',emoji:'✏️',name:'Домашние задания',desc:'Делай короткие перерывы'},{time:'16:30',emoji:'💪',name:'Силовая тренировка',desc:'Лёгкая тренировка всего тела, 25–30 минут'},{time:'17:15',emoji:'🚿',name:'Душ и отдых',desc:'Восстановись после занятия'},{time:'18:00',emoji:'🥗',name:'Ужин',desc:'Рыба, мясо или бобовые + гарнир'},{time:'19:00',emoji:'🎧',name:'Свободное время',desc:'Хобби, друзья, отдых'},{time:'20:30',emoji:'🎒',name:'Подготовка к завтра',desc:'Собери вещи и одежду'},{time:'21:00',emoji:'🧴',name:'Вечерний уход',desc:'Умывание и увлажняющий крем'},{time:'21:30',emoji:'📖',name:'Спокойное время',desc:'Приглуши свет, отложи телефон'},{time:'22:00',emoji:'🌙',name:'Сон',desc:'Цель — 8–10 часов'}],
+];
+let schedule=JSON.parse(localStorage.getItem('mgup_schedule')||'null');
+if(!schedule){schedule=Array.from({length:7},(_,i)=>JSON.parse(JSON.stringify(base[0])).map(t=>({...t})));[1,3,5,6].forEach(i=>{schedule[i]=schedule[i].filter(t=>t.name!=='Силовая тренировка');schedule[i].splice(5,0,{time:'16:30',emoji:'🚶',name:i===6?'Отдых и прогулка':'Прогулка',desc:'Лёгкая активность без нагрузки'});});}
+let completed=JSON.parse(localStorage.getItem('mgup_completed')||'{}');
+let habits=JSON.parse(localStorage.getItem('mgup_habits')||'{}');
+let settings=JSON.parse(localStorage.getItem('mgup_settings')||'{"schoolStart":"08:00","schoolEnd":"14:25","sleepTime":"22:00"}');
+let selectedDay=(new Date().getDay()+6)%7, editingIndex=null;
+const $=id=>document.getElementById(id);
+const todayKey=()=>new Date().toISOString().slice(0,10);
+function save(){localStorage.setItem('mgup_schedule',JSON.stringify(schedule));localStorage.setItem('mgup_completed',JSON.stringify(completed));localStorage.setItem('mgup_habits',JSON.stringify(habits));localStorage.setItem('mgup_settings',JSON.stringify(settings));}
+function dayTasks(){return [...schedule[selectedDay]].sort((a,b)=>a.time.localeCompare(b.time));}
+function doneKey(day,idx){return todayKey()+'_'+day+'_'+idx}
+function renderToday(){
+ const d=(new Date().getDay()+6)%7; selectedDay=d;
+ $('dateText').textContent=new Intl.DateTimeFormat('ru-RU',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ $('dayPill').textContent=dayNames[d];
+ const tasks=dayTasks();let count=0;
+ $('todayTasks').innerHTML=tasks.map((t,i)=>{const key=doneKey(d,i),is=!!completed[key];if(is)count++;return `<div class="task ${is?'completed':''}"><button class="check ${is?'done':''}" data-check="${i}">${is?'✓':''}</button><div class="time">${t.time}</div><div class="emoji">${esc(t.emoji)}</div><div><div class="taskname">${esc(t.name)}</div><div class="taskdesc">${esc(t.desc||'')}</div></div><button class="more" data-edit-today="${i}">›</button></div>`}).join('')||'<div class="empty">Пока нет задач. Добавь их во вкладке «Неделя».</div>';
+ const pct=tasks.length?Math.round(count/tasks.length*100):0;$('ring').style.setProperty('--p',pct+'%');$('percent').textContent=pct+'%';$('progressText').textContent=`${count} из ${tasks.length} задач`;
+ $('todayTasks').querySelectorAll('[data-check]').forEach(b=>b.onclick=()=>{const i=+b.dataset.check,k=doneKey(d,i);completed[k]=!completed[k];save();renderToday();});
+ $('todayTasks').querySelectorAll('[data-edit-today]').forEach(b=>b.onclick=()=>openEditor(d,+b.dataset.editToday));
+}
+function renderWeek(){
+ $('weekdayTabs').innerHTML=days.map((d,i)=>`<button class="weekday ${i===selectedDay?'active':''}" data-day="${i}">${d}</button>`).join('');
+ $('weekdayTabs').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{selectedDay=+b.dataset.day;renderWeek();});
+ $('selectedDayTitle').textContent=dayNames[selectedDay];
+ const list=[...schedule[selectedDay]].sort((a,b)=>a.time.localeCompare(b.time));
+ $('weekTasks').innerHTML=list.map((t,i)=>`<div class="editorow"><div class="emoji">${esc(t.emoji)}</div><div class="grow"><strong>${t.time} · ${esc(t.name)}</strong><div class="small">${esc(t.desc||'')}</div></div><div class="actions"><button class="iconbtn" data-edit="${i}">✎</button><button class="iconbtn" data-del="${i}">×</button></div></div>`).join('')||'<div class="empty">Добавь первую задачу на этот день.</div>';
+ $('weekTasks').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(selectedDay,+b.dataset.edit));
+ $('weekTasks').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(confirm('Удалить эту задачу?')){const idx=+b.dataset.del;const sorted=[...schedule[selectedDay]].sort((a,b)=>a.time.localeCompare(b.time));const target=sorted[idx];schedule[selectedDay].splice(schedule[selectedDay].indexOf(target),1);save();renderWeek();renderToday();}});
+}
+const habitNames=['Позавтракать и поесть регулярно','Выпить воду в течение дня','Погулять или подвигаться','Сделать перерывы от экрана','Умыться и увлажнить кожу','Лечь спать вовремя'];
+function renderHabits(){const key=todayKey();const state=habits[key]||[];$('habitList').innerHTML=habitNames.map((h,i)=>`<div class="habit"><input type="checkbox" id="h${i}" ${state.includes(i)?'checked':''}><label for="h${i}">${h}</label></div>`).join('');$('habitCount').textContent=state.length+'/'+habitNames.length;$('habitList').querySelectorAll('input').forEach((el,i)=>el.onchange=()=>{let a=habits[key]||[];habits[key]=el.checked?[...a,i]:a.filter(x=>x!==i);save();renderHabits();});}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function openEditor(day,index){selectedDay=day;editingIndex=index;$('modalTitle').textContent=index===null?'Новая задача':'Изменить задачу';const t=index===null?{time:'16:30',emoji:'✨',name:'',desc:''}:[...schedule[day]].sort((a,b)=>a.time.localeCompare(b.time))[index];$('taskTime').value=t.time;$('taskEmoji').value=t.emoji;$('taskName').value=t.name;$('taskDesc').value=t.desc||'';$('taskModal').classList.add('show');}
+function closeEditor(){$('taskModal').classList.remove('show');}
+function saveEditor(){const name=$('taskName').value.trim();if(!name){alert('Добавь название задачи.');return;}const t={time:$('taskTime').value||'12:00',emoji:$('taskEmoji').value.trim()||'✨',name,desc:$('taskDesc').value.trim()};if(editingIndex===null)schedule[selectedDay].push(t);else{const sorted=[...schedule[selectedDay]].sort((a,b)=>a.time.localeCompare(b.time));const old=sorted[editingIndex];schedule[selectedDay][schedule[selectedDay].indexOf(old)]=t;}save();closeEditor();renderWeek();renderToday();}
+function switchView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='weekView')renderWeek();if(id==='todayView')renderToday();if(id==='habitsView')renderHabits();}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+$('addTaskBtn').onclick=()=>openEditor(selectedDay,null);$('editToday').onclick=()=>switchView('weekView');$('closeModal').onclick=closeEditor;$('cancelModal').onclick=closeEditor;$('saveTask').onclick=saveEditor;$('taskModal').onclick=e=>{if(e.target===$('taskModal'))closeEditor();};
+$('settingsBtn').onclick=()=>switchView('profileView');
+$('schoolStart').value=settings.schoolStart;$('schoolEnd').value=settings.schoolEnd;$('sleepTime').value=settings.sleepTime;
+$('saveSettings').onclick=()=>{settings={schoolStart:$('schoolStart').value,schoolEnd:$('schoolEnd').value,sleepTime:$('sleepTime').value};save();alert('Настройки сохранены. Теперь можешь подстроить задачи во вкладке «Неделя».');};
+$('resetBtn').onclick=()=>{if(confirm('Сбросить расписание, привычки и отметки?')){localStorage.clear();location.reload();}};
+renderToday();renderWeek();renderHabits();
+// Live clock, flexible schedule changes, install helper and in-app reminders.
+let pendingQuickType='Репетитор';
+let lastNotifiedTask='';
+let deferredInstallPrompt=null;
+function pad(n){return String(n).padStart(2,'0')}
+function minutesNow(){const n=new Date();return n.getHours()*60+n.getMinutes()}
+function timeToMinutes(s){const [h,m]=String(s||'00:00').split(':').map(Number);return h*60+m}
+function minutesToTime(v){v=((v%1440)+1440)%1440;return pad(Math.floor(v/60))+':'+pad(v%60)}
+function getLiveStatus(){
+ const d=(new Date().getDay()+6)%7, now=minutesNow();
+ const list=[...schedule[d]].sort((a,b)=>a.time.localeCompare(b.time));
+ let current=null,next=null;
+ for(let i=0;i<list.length;i++){if(timeToMinutes(list[i].time)<=now)current=list[i];else{next=list[i];break;}}
+ if(!current)return {current:null,next:list[0]||null,d,now};
+ return {current,next,d,now};
+}
+function renderLive(){
+ const n=new Date();$('liveClock').textContent=pad(n.getHours())+':'+pad(n.getMinutes());
+ const s=getLiveStatus();
+ if(!s.current){$('nowTask').textContent='Пока нет запланированных дел';}
+ else {$('nowTask').textContent='Сейчас: '+s.current.emoji+' '+s.current.name;}
+ $('nextTask').textContent=s.next?'Следующее: '+s.next.time+' · '+s.next.name:'Дальше задач нет — можно отдыхать 🌿';
+ const currentId=s.current?(s.d+'_'+s.current.time+'_'+s.current.name):'none';
+ // Browser notifications can be shown only when supported and permission has been granted.
+ if(currentId!==lastNotifiedTask && lastNotifiedTask!=='' && s.current && 'Notification' in window && Notification.permission==='granted'){
+   try{new Notification('My Glow Up Planner',{body:'Сейчас по плану: '+s.current.name+' '+s.current.emoji});}catch(e){}
+ }
+ lastNotifiedTask=currentId;
+}
+function openQuick(type){pendingQuickType=type;$('quickTitle').textContent=type==='Прогулка'?'Добавить прогулку':type==='Задерживаюсь'?'Отложить расписание':'Добавить: '+type;$('quickNote').value='';$('quickModal').classList.add('show');}
+function shiftScheduleForQuick(){
+ const d=(new Date().getDay()+6)%7, now=minutesNow(), duration=Number($('quickDuration').value||60);
+ const type=pendingQuickType, note=$('quickNote').value.trim();
+ const label=type==='Задерживаюсь'?'Перерыв / задержка':type;
+ const emoji=type==='Репетитор'?'📚':type==='Дополнительный урок'?'🏫':type==='Прогулка'?'🚶':'⏸️';
+ const end=now+duration;
+ // Move all not-yet-started tasks forward, but do not move tasks already in progress.
+ schedule[d]=schedule[d].map(t=>{
+   const tm=timeToMinutes(t.time);
+   if(tm>now)return {...t,time:minutesToTime(tm+duration)};
+   return t;
+ });
+ schedule[d].push({time:minutesToTime(now),emoji,name:label,desc:(note?note+' · ':'')+'до '+minutesToTime(end)+' (примерно '+duration+' мин.)'});
+ // Keep the new temporary activity first if two items share the same minute.
+ schedule[d].sort((a,b)=>a.time.localeCompare(b.time));
+ save();$('quickModal').classList.remove('show');selectedDay=d;renderToday();renderWeek();renderLive();
+}
+document.querySelectorAll('[data-quick]').forEach(b=>b.onclick=()=>openQuick(b.dataset.quick));
+$('quickClose').onclick=$('quickCancel').onclick=()=>$('quickModal').classList.remove('show');
+$('quickModal').onclick=e=>{if(e.target===$('quickModal'))$('quickModal').classList.remove('show');};
+$('quickSave').onclick=shiftScheduleForQuick;
+$('notifyBtn').onclick=async()=>{
+ if(!('Notification' in window)){ $('notifyStatus').textContent='Уведомления не поддерживаются в этом режиме. Оставь приложение открытым — текущая задача будет показываться здесь.';return;}
+ try{
+   const p=await Notification.requestPermission();
+   $('notifyStatus').textContent=p==='granted'?'Разрешение получено. Напоминания будут показываться, пока приложение открыто.':'Разрешение не выдано. Текущая задача всё равно отображается внутри приложения.';
+ }catch(e){$('notifyStatus').textContent='Не удалось включить уведомления в этом браузере.';}
+};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e;$('installBtn').textContent='Установить приложение';});
+$('installBtn').onclick=async()=>{
+ if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;return;}
+ $('installHelp').textContent='На iPhone: открой опубликованную HTTPS-ссылку именно в Safari → нажми «Поделиться» → «На экран Домой» → включи «Открывать как веб-приложение», если такой переключатель доступен → «Добавить».';
+};
+renderLive();setInterval(renderLive,15000);
+
+</script>
+<script>if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(()=>{});</script>
+</body></html>
